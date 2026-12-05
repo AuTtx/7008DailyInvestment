@@ -1,0 +1,24 @@
+{
+  "device": "cuda",
+  "parameters": 147073,
+  "elapsed_seconds": 28.297000000000025,
+  "best_epoch": 33,
+  "validation": {
+    "epoch": 33,
+    "train_loss": 0.019414079628352607,
+    "validation_loss": 0.13582822636376557,
+    "top1": 0.3142361111111111
+  },
+  "training_windows": 35,
+  "validation_windows": 9,
+  "last_training_date": "2026-10-22",
+  "first_validation_date": "2026-10-23",
+  "exact_risk": 0.08543639902154126,
+  "feasible_combinations": 5860,
+  "evaluated": 5860,
+  "first_optimum_evaluation": 281,
+  "sna_predicted_rank": 4,
+  "lower_bound": 0.04056912788261426,
+  "pruning": "Conservative eigenvalue bound; search may evaluate all feasible portfolios.",
+  "data_scope": "Fixed archived membership, turnover and split metadata; historical risk-formula imitation, chronological window validation."
+}
