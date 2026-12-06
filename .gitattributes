@@ -1,0 +1,14 @@
+# Preserve exact bytes for checksummed experiment artifacts on every platform.
+/README.md -text
+/models/graph_transformer.pt -text
+/reports/graph_transformer/search_trace.csv -text
+/reports/graph_transformer/fifth_seat.png -text
+/reports/graph_transformer/metrics.json -text
+/reports/graph_transformer/selected_stocks.csv -text
+/reports/graph_transformer/fifth_seat.csv -text
+/reports/graph_transformer/training_curve.csv -text
+/reports/graph_transformer/search_trace.png -text
+/reports/graph_transformer/training_curve.png -text
+/data/close_history.csv.gz -text
+/data/universe.csv -text
+/artifact_checksums.sha256 -text

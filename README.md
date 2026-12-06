@@ -19,13 +19,18 @@ jupyter notebook reports/Graph_Transformer.ipynb
 - code 保存训练、标签生成和精确搜索代码，graph_portfolio.py 为运行入口。
 - reports 保存 Notebook、验证指标、SNA 第五席选择图和搜索轨迹。
 - data 保存截至 2026 年 11 月 5 日的离线行情和股票信息。
-- models orch==2.5.1 --index-url https://download.pytorch.org/whl/cu121
-python -m pip install -r requirements.txt
-python code/graph_portfolio.py --epochs 150 --budget 2700
-jupyter notebook reports/Erds. Results include the actual elapsed time.
+- models 保存已训练权重与归一化参数。
 
-The network has four graph-attention blocks, four heads, hidden width 64 and feed-forward width 128. Edge features modify attention scores. Portfolio pooling conditions each candidate on held positions. Huber loss fits annualized portfolio volatility in percentage points. AdamW, chronological validation, seed 42 and 20-epoch patienceth 30% diagonal shrinkage. Dates rebuild risk-based candidates while membership, turnover and split filters use archived metadata. Overlapping historical windows provide conditional risk-formuzed five-stock weights have squared norm at least one fifth. This conservative bound may leave every feasible combination to evaluate. Search results report this behavior explicitly.
+原始风险规则通过 20 股候选池、逆波动配权、单股 30% 上限和行业限制定义搜索目标。网络预测每个候选加入当前持仓后，补足五股所能达到的最低年化波动率。标签由历史窗口的精确枚举产生，验证按日期划分。精确搜索使用网络评分安排探索顺序，并以保守的特征值下界验证最优性。
 
-Outpuuted solution. The checkpoint contains the state dictionary and training-only normalization statistics.
+股票池、成交额和拆股筛选使用归档元数据，历史窗口重建风险排名。验证指标衡量对该风险公式的学习能力。决策日最优组合为 L、SNA、FE、FRT、LIN，结果以程序实际运行的 reports/graph_transformer 为准。
 
-On this Anaconda host, training uses ../.venv-graph/Scripts/python.exe from the repository root. The project virtual environment supplies NumPy 1.26.4 from pip to avoid duplicate Intel OpenMP runtimes. PyTorch 2.5.1+cu121 uses the RTX 4070 Ti SUPER.
+数据来自原项目归档的 Yahoo Finance Chart 普通 Close，包含 2025 年 9 月 2 日至 2026 年 11 月 5 日的 298 个交易日。早期小网络与梯度提升树文件作为既有项目记录保留，本实验运行入口使用图 Transformer。
+
+## 文件完整性核验
+
+在仓库根目录运行以下命令，核对归档 SHA-256、模型加载、PNG 解码及搜索轨迹与指标的一致性。
+
+    python code/verify_artifacts.py
+
+归档检查值保存在 artifact_checksums.sha256。该文件与模型和结果图属于同一批实验产物，重新训练后须同步更新检查值。
